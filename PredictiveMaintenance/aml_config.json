@@ -1,0 +1,8 @@
+{
+  "subscription_id": "<YOUR_SUBSCRIPTION_ID>",
+  "resource_group": "<YOUR_RESOURCE_GROUP>",
+  "workspace_name": "<YOUR_WORKSPACE_NAME>",
+  "location": "<LOCATION>",
+  "compute_name": "cpu-cluster",
+  "experiment_name": "predictive-maintenance"
+}

@@ -1,0 +1,44 @@
+trigger:
+  branches:
+    include: [ main ]
+pool:
+  vmImage: 'ubuntu-latest'
+variables:
+  pythonVersion: '3.10'
+
+stages:
+  - stage: Test
+    jobs:
+      - job: Run_pytest
+        steps:
+          - uses: actions/checkout@v4
+          - name: Set up Python
+            uses: actions/setup-python@v4
+            with:
+              python-version: ${{ variables.pythonVersion }}
+          - name: Install dependencies
+            run: |
+              python -m pip install --upgrade pip
+              pip install -r requirements.txt
+              pip install pytest
+          - name: Run tests
+            run: |
+              pytest -q
+
+  - stage: Train
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'))
+    jobs:
+      - job: TrainModel
+        steps:
+          - uses: actions/checkout@v4
+          - name: Set up Python
+            uses: actions/setup-python@v4
+            with:
+              python-version: ${{ variables.pythonVersion }}
+          - name: Install dependencies
+            run: |
+              python -m pip install --upgrade pip
+              pip install -r requirements.txt
+          - name: Run training (local demo)
+            run: |
+              python scripts/train.py

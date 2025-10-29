@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+xgboost
+flask
+azureml-core
+azureml-sdk
+azure-identity
+openai
+joblib
+
+flask-swagger-ui
+pytest

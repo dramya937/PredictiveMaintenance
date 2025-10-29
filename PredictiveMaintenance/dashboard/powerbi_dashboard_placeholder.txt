@@ -1,0 +1,1 @@
+Place your Power BI .pbix file here. Create visuals for: Machine Health, Predicted Time-to-Failure, Upcoming Maintenance.
